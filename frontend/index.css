@@ -20,3 +20,18 @@
     padding: 4px;
     margin: 5px;
 }
+#navbar {
+    border-style:solid;
+    text-align:center;
+    background-color:burlywood;
+    margin-bottom:3%;
+    padding:10px;
+}
+
+#navbar a{
+    padding:10px;
+    text-decoration:none;
+    color:arkgoldenrod}
+body{
+    margin:0px;
+}
