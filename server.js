@@ -24,6 +24,14 @@ const users=[
 }
     
 ]
+
+app.get("/api/users/randomuser", function(req, res) {
+    const randomIndex = Math.floor(Math.random() * users.length);
+
+      
+    return res.status(200).json(users[randomIndex]);
+});
+
 var newId=3;
 app.get("/api/users",function(req,res){
     if(users.length==0){
@@ -46,7 +54,7 @@ app.get("/api/users/:uid",function(req,res){
     var id=Number(req.params.uid);
     var index=findIndex(id);
     if(index==-1){
-        res.status(400).json({"message":"user not found"});
+        res.status(404).json({"message":"user not found"});
     }
 
     return res.status(200).json(users[index]);
@@ -60,17 +68,17 @@ app.listen(port, function () {
 app.post("/api/users",function(req,res){
     if(!req.body.name)
     {
-        res.status(400).json({"message":"Name is required"})
+        res.status(404).json({"message":"Name is required"})
 
     }
     if(!req.body.image)
     {
-        res.status(400).json({"message":"Image is required"})
+        res.status(404).json({"message":"Image is required"})
 
     }
     if(!req.body.gender)
     {
-        res.status(400).json({"message":"Gender is required"})
+        res.status(404).json({"message":"Gender is required"})
 
     }
     const newUser={
@@ -84,7 +92,47 @@ app.post("/api/users",function(req,res){
         "message":"User added successfully",
         newUser
     })
+});
+app.patch("/api/users/:uid",function(req,res){
+    var id=Number(req.params.uid);
+    var index=findIndex(id);
+    if(index==-1){
+        return res.status(404).json({"message":"user not found"});
+    }
+    if(req.body.name){
+        users[index].name=req.body.name;
+    }
+    if(req.body.image){
+        users[index].image=req.body.image;
+    }
+    if(req.body.gender){
+        users[index].gender=req.body.gender;
+    }
+    return res.status(200).json({
+        "message":"User updated successfully",
+        "Updated user" : users[index]
     });
+});
+app.listen(port, function () {
+    console.log("Server is running on port: http://localhost:" + port);
+    
+});
+
+app.delete("/api/users/:uid",function(req,res){
+    var id=Number(req.params.uid);
+    var index=findIndex(id);
+    if(index==-1){
+        return res.status(404).json({"message":"user not found"});
+    }
+    const deleteUser=users[index];
+    users.splice(index,1);
+    return res.status(200).json({
+        "message":"User deleted successfully"
+    });
+});
+
+
+
 app.listen(port, function () {
     console.log("Server is running on port: http://localhost:" + port);
 });
